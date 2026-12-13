@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulle</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="fond" id="fond" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-in">
+      <a class="logo" href="#accueil">
+        <img class="logo-img" src="favicon.png" alt="">
+        <span class="logo-texte">Bulle<i>.</i></span>
+      </a>
+      <nav class="liens" id="liens"></nav>
+      <div class="nav-droite">
+        <button class="recherche-rapide" id="btnRecherche" title="Rechercher (Ctrl+K)">
+          <span data-ic="search"></span><span>Rechercher</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="btn-overlay" id="btnOverlay"><span class="pastille"></span><span class="t">Overlay</span></button>
+        <a class="btn-rond" id="btnParam" href="#parametres" title="Paramètres"><span data-ic="sliders"></span></a>
+        <a class="btn-compte" id="btnCompte" href="#parametres/compte" title="Compte"></a>
+      </div>
+    </div>
+    <div class="nav-progression" id="navProg"><i></i></div>
+  </header>
+
+  <!-- transitions « baveuses » : gouttes de gum fusionnées par un filtre SVG (flou + seuil) -->
+  <svg class="goo-defs" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="flou"/>
+    <feColorMatrix in="flou" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8"/></filter></defs></svg>
+  <svg id="bave" class="bave" aria-hidden="true"><g filter="url(#goo)" id="baveG"></g></svg>
+
+  <main id="page" class="page"></main>
+
+  <div id="modales"></div>
+  <div id="toasts" class="toasts"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
